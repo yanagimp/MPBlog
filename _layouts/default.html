@@ -8,6 +8,7 @@
     </title>
     <meta name="description" content="{{ site.description }}" />
     <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}" />
+    {% feed_meta %}
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-EL2900CYLQ"></script>
@@ -19,10 +20,18 @@
     gtag('config', 'G-EL2900CYLQ');
     </script>
 
+    {% if site.goatcounter != "" and site.goatcounter %}
+    <script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+    {% endif %}
   </head>
   <body>
     <header class="site-header">
       <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <nav class="site-nav">
+        <a href="{{ '/' | relative_url }}">記事</a>
+        <a href="{{ '/diary/' | relative_url }}">日記</a>
+      </nav>
     </header>
 
     <main class="content">
@@ -30,9 +39,11 @@
     </main>
 
     <footer class="site-footer">
+    {% include newsletter.html %}
     <nav class="footer-links">
         <a href="https://x.com/backsuu1" target="_blank" rel="noopener">X</a>
         <a href="https://instagram.com/muttsuri_noppo/" target="_blank" rel="noopener">Instagram</a>
+        <a href="{{ '/feed/diary.xml' | relative_url }}">RSS</a>
     </nav>
 
     <small>© {{ site.time | date: "%Y" }} {{ site.title }}</small>

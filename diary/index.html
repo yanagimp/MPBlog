@@ -1,0 +1,22 @@
+---
+layout: default
+title: 日記
+---
+<h1>日記</h1>
+<p class="page-lead">ちょっとずつ書いている日記。週ごとにまとめています。</p>
+
+{% assign weeks = site.categories.diary | group_by_exp: "p", "p.date | date: '%G-W%V'" %}
+{% for week in weeks %}
+  {% assign latest = week.items | first %}
+  <section class="diary-week">
+    <h2 class="diary-week-title">{% include week-label.html date=latest.date %} の週</h2>
+    <ul class="post-list">
+      {% for post in week.items %}
+        <li class="post-item">
+          <span class="post-item-date">{{ post.date | date: "%m/%d (%a)" }}</span>
+          <a class="post-item-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}

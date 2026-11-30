@@ -8,4 +8,11 @@ layout: default
   <div class="post-body">
     {{ content }}
   </div>
+
+  {% include view-counter.html %}
+
+  <nav class="post-nav">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>{% endif %}
+  </nav>
 </article>

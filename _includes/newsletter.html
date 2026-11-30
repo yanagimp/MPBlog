@@ -1,0 +1,10 @@
+{% if site.buttondown != "" and site.buttondown %}
+<section class="newsletter">
+  <p class="newsletter-lead">週に一度、その週の日記をまとめてメールで届けます。</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/{{ site.buttondown }}"
+        method="post" target="_blank" class="newsletter-form">
+    <input type="email" name="email" placeholder="メールアドレス" required />
+    <button type="submit">購読する</button>
+  </form>
+</section>
+{% endif %}

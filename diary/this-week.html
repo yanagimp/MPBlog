@@ -1,0 +1,24 @@
+---
+layout: default
+title: 今週の日記（まとめ）
+sitemap: false
+---
+{% comment %}
+ニュースレター用：一番新しい週の日記を全文まとめて表示するページ。
+ここを開いて本文をコピーし、Buttondown のメールに貼り付けて送る想定。
+{% endcomment %}
+{% assign weeks = site.categories.diary | group_by_exp: "p", "p.date | date: '%G-W%V'" %}
+{% assign week = weeks | first %}
+{% if week %}
+  {% assign latest = week.items | first %}
+  <h1>{% include week-label.html date=latest.date %} の日記</h1>
+  {% assign items = week.items | reverse %}
+  {% for post in items %}
+    <section class="weekly-entry">
+      <h2><a href="{{ post.url | absolute_url }}">{{ post.title }}</a></h2>
+      <div class="post-body">{{ post.content }}</div>
+    </section>
+  {% endfor %}
+{% else %}
+  <p>まだ日記がありません。</p>
+{% endif %}

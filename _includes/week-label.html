@@ -1,0 +1,5 @@
+{%- comment -%} include.date のある週（月〜日）を「YYYY/MM/DD 〜 MM/DD」で出す {%- endcomment -%}
+{%- assign back = include.date | date: "%u" | minus: 1 | times: 86400 -%}
+{%- assign mon = include.date | date: "%s" | minus: back -%}
+{%- assign sun = mon | plus: 518400 -%}
+{{ mon | date: "%Y/%m/%d" }} 〜 {{ sun | date: "%m/%d" }}

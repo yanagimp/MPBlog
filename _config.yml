@@ -1,8 +1,11 @@
 title: "むっぽのブログ"
+description: "むっぽの日記と、ときどき長めの文章。"
+author: "むっぽ"
 markdown: kramdown
 
 plugins:
   - jekyll-paginate
+  - jekyll-feed
 
 paginate: 10
 paginate_path: "/all-articles/page:num/"
@@ -12,3 +15,17 @@ timezone: Asia/Tokyo
 
 baseurl: "/MPBlog"
 url: "https://yanagimp.github.io"
+
+# RSS（/feed.xml と、日記だけの /feed/diary.xml）
+feed:
+  categories:
+    - diary
+
+# 閲覧数カウンター（GoatCounter）
+# https://www.goatcounter.com で登録したコード（例: "muppo"）を入れると、
+# 各記事に「👀 N 回読まれました」が出ます。空なら何も出ません。
+goatcounter: ""
+
+# ニュースレター（Buttondown）
+# https://buttondown.com のユーザー名を入れると、購読フォームが出ます。空なら何も出ません。
+buttondown: ""
