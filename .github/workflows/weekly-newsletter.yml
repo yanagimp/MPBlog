@@ -1,0 +1,28 @@
+name: 週刊ニュースレター
+
+on:
+  schedule:
+    - cron: "0 12 * * 0"   # 毎週日曜 21:00（日本時間）
+  workflow_dispatch:        # Actions タブから手動でも動かせる
+    inputs:
+      mode:
+        description: "draft = 下書き保存 / send = 本当に送る"
+        default: draft
+        type: choice
+        options: [draft, send]
+      week_of:
+        description: "まとめる週の日付（例 2026-11-29）。空なら今週"
+        required: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 今週の日記をまとめて Buttondown へ
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          # 定期実行のモードはリポジトリ変数 NEWSLETTER_MODE で決める（未設定なら draft）
+          NEWSLETTER_MODE: ${{ inputs.mode || vars.NEWSLETTER_MODE || 'draft' }}
+          WEEK_OF: ${{ inputs.week_of }}
+        run: python3 scripts/weekly_newsletter.py
