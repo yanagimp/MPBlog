@@ -270,6 +270,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const uid=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 const fmt=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return h?`${h}:${p(m)}:${p(x)}`:`${p(m)}:${p(x)}`};
+// かかった時間を「12分41秒」「1時間44分」の形で（時刻と見分けやすく）
+const dur=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}時間${m}分`:m?`${m}分${x}秒`:`${x}秒`};
 const icon=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
 const mk=(title,skips=0)=>({id:uid(),title,skips,status:'deck',msgs:[],at:0,spent:0});
 const sample=()=>[
@@ -328,7 +330,7 @@ function startWatch(t){
 }
 function stopWatch(){
   const r=S.run;if(!r)return;const t=find(r.id);S.run=null;
-  if(t){const d=Date.now()-r.start;t.spent=(t.spent||0)+d;if(d>=1000)t.msgs.push({f:'sys',x:`${fmt(d)} 進めた`});t.at=Date.now()}
+  if(t){const d=Date.now()-r.start;t.spent=(t.spent||0)+d;if(d>=1000)t.msgs.push({f:'sys',x:`${dur(d)} 進めた`});t.at=Date.now()}
   save();
 }
 // 25分・50分で1回ずつ知らせる
@@ -461,8 +463,8 @@ function renderTalk(){
     return `${x.getMonth()+1}月${x.getDate()}日（${'日月火水木金土'[x.getDay()]}）`+(x.getFullYear()!==n.getFullYear()?` ${x.getFullYear()}`:'')};
   const row=(t,done)=>{const last=t.msgs[t.msgs.length-1]||{x:''},run=S.run&&S.run.id===t.id,sp=elapsed(t);
     return `<div class="tl ${done?'done':''}" data-id="${t.id}"><div class="av ${t.star?'star':''}">${esc([...t.title][0]||'?')}</div>
-      <div class="b"><div class="t">${esc(t.title)}</div><div class="p">${esc(last.x)}</div></div>
-      <div class="r">${run?`<span class="run num" data-live="${t.id}">${fmt(sp)}</span>`:sp>=1000?`<span class="num">${fmt(sp)}</span>`:`<span>${hm(t.at)}</span>`}${t.unread?'<span class="dot"></span>':''}</div></div>`};
+      <div class="b"><div class="t">${esc(t.title)}</div><div class="p">${done?(sp>=1000?`合計 ${dur(sp)}`:'記録なし'):esc(last.x)}</div></div>
+      <div class="r">${run?`<span class="run num" data-live="${t.id}">${fmt(sp)}</span>`:done?`<span class="num">${hm(t.doneAt||t.at)} 完了</span>`:`<span class="num">${hm(t.at)}</span>${sp>=1000?`<span class="num">計 ${dur(sp)}</span>`:''}`}${t.unread?'<span class="dot"></span>':''}</div></div>`};
   let h=m.map(t=>row(t,false)).join(''),prev='';
   if(m.length&&d.length)h+='<div class="sec"></div>';
   d.sort((a,b)=>(b.doneAt||b.at)-(a.doneAt||a.at)).forEach(t=>{const k=dk(t);if(k!==prev){h+=`<div class="dh">${dl(t)}　完了</div>`;prev=k}h+=row(t,true)});
@@ -489,7 +491,7 @@ $('#sendForm').onsubmit=e=>{
 $('#qDone').onclick=()=>{
   const t=find(openId);if(!t)return;
   if(S.run&&S.run.id===t.id)stopWatch();
-  t.at=t.doneAt=Date.now();t.msgs.push({f:'me',x:'おわった'},{f:'sys',x:`完了 · 合計 ${fmt(t.spent||0)}`});t.status='done';save();
+  t.at=t.doneAt=Date.now();t.msgs.push({f:'me',x:'おわった'},{f:'sys',x:`完了 · 合計 ${dur(t.spent||0)}`});t.status='done';save();
   drawMsgs(t);$('#thread').classList.add('isdone');tick();toast('おつかれさまでした');
 };
 $('#qDrop').onclick=()=>{
