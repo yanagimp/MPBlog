@@ -208,7 +208,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
     </div>
     <p>トークではタスクと話しながら進めます。上のストップウォッチは、どのタスクでも開始・一時停止でき、25分の目安を超えると知らせます。計った時間はトークに記録されます。</p>
     <p>矢印キー ← ↑ → でも操作できます。データはこのブラウザの中にだけ保存されます。スマホでは「ホーム画面に追加」するとアプリのように使えます。</p>
-    <p>25分たつと、短いメロディが鳴ります。</p>
+    <p>25分と50分で、短いメロディが鳴ります。止まらずに測り続けます。</p>
     <button class="reset" id="sampleBtn">サンプルを入れる</button><button class="reset" id="reset">すべて消去</button>
   </aside>
 
@@ -307,14 +307,14 @@ function chime(){
 
 /* ---------- 通知（25分） ---------- */
 function askNotify(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
-function notify(t){
+function notify(t,title='25分たちました'){
   chime();
   try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
   try{
     if(!('Notification' in window)||Notification.permission!=='granted'||!document.hidden)return;
-    const body=`「${t.title}」どこまで進んだ？`;
-    if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('25分たちました',{body,icon:'icon-192.png',tag:'yaru-25'}));
-    else new Notification('25分たちました',{body,icon:'icon-192.png',tag:'yaru-25'});
+    const body=`「${t.title}」`;
+    if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(title,{body,icon:'icon-192.png',tag:'yaru-25'}));
+    else new Notification(title,{body,icon:'icon-192.png',tag:'yaru-25'});
   }catch(e){}
 }
 
@@ -331,6 +331,14 @@ function stopWatch(){
   if(t){const d=Date.now()-r.start;t.spent=(t.spent||0)+d;if(d>=1000)t.msgs.push({f:'sys',x:`${fmt(d)} 進めた`});t.at=Date.now()}
   save();
 }
+// 25分・50分で1回ずつ知らせる
+const MARKS=[{at:GOAL,title:'25分たちました',say:'25分たちました。どこまで進んだ？'},{at:GOAL*2,title:'50分たちました',say:'50分たちました。そろそろひと息つく？'}];
+function alarm(t,e){
+  const n=t.hits!=null?t.hits:(t.hit?1:0);
+  let k=n;while(k<MARKS.length&&e>=MARKS[k].at)k++;
+  if(k===n)return false;
+  const m=MARKS[k-1];t.hits=k;t.hit=true;t.msgs.push({f:'it',x:m.say});save();toast(m.title);notify(t,m.title);return true;
+}
 function tick(){
   const r=S.run,rt=r&&find(r.id);
   if(r&&!rt){S.run=null;save()}
@@ -339,9 +347,9 @@ function tick(){
   if(rt&&openId!==rt.id){
     const e=elapsed(rt);pill.hidden=false;$('#pillTime').textContent=fmt(e);
     $('#pillRing').style.strokeDashoffset=62.83*(1-Math.min(1,e/GOAL));
-    if(e>=GOAL&&!rt.hit){rt.hit=true;rt.unread=true;rt.msgs.push({f:'it',x:'25分たちました。どこまで進んだ？'});save();toast('25分たちました');notify(rt);render()}
+    if(alarm(rt,e)){rt.unread=true;save();render()}
   }else pill.hidden=true;
-  if(rt&&openId===rt.id){const e=elapsed(rt);if(e>=GOAL&&!rt.hit){rt.hit=true;rt.msgs.push({f:'it',x:'25分たちました。どこまで進んだ？'});save();notify(rt);drawMsgs(rt)}}
+  if(rt&&openId===rt.id){if(alarm(rt,elapsed(rt)))drawMsgs(rt)}
   // thread watch
   if(openId){
     const t=find(openId);if(t){const e=elapsed(t),on=S.run&&S.run.id===t.id;
