@@ -83,7 +83,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .stamp.star{bottom:24px;left:50%;margin-left:-32px;color:var(--star)}
 .stamp.star svg.i{fill:currentColor}
 
-.actions{display:flex;justify-content:center;align-items:center;gap:22px;margin:16px 0 0}
+.actions{display:flex;justify-content:center;align-items:center;gap:22px;margin:18px 0 calc(24px)}
 .actions button{border:none;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:transform .12s;background:var(--card);box-shadow:0 0 0 1px var(--line),0 6px 16px -8px rgba(0,0,0,.25)}
 .actions button:hover{transform:scale(1.06)}
 .actions button:active{transform:scale(.94)}
@@ -152,7 +152,31 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .th-foot .compose{flex:1;margin:0;min-width:0}
 .ib{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;flex:none}
 .ib.k{background:var(--ink);color:#fff;border-color:var(--ink)}
-.thread.isdone .th-foot,.thread.isdone .wbtn{display:none}
+.thread.isdone .th-foot,.thread.isdone .wbtn,.thread.isdone .th-done{display:none}
+.th-done{display:flex;align-items:center;gap:4px;border:none;background:var(--ink);color:#fff;border-radius:999px;padding:7px 14px 7px 10px;font-size:13px;font-weight:700;cursor:pointer;flex:none}
+.th-done svg.i{width:18px;height:18px;stroke-width:2.6}
+
+/* done grouped by date */
+.dh{font-size:12px;color:var(--mute);padding:18px 22px 4px;font-weight:500}
+.dh:first-child{padding-top:6px}
+
+/* add screen */
+.addv{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:25}
+.addv.on{transform:none}
+.addv .th-head .t{font-size:17px}
+.addv .compose{margin:6px 16px 0}
+.addv .lbl{font-size:12px;color:var(--mute);padding:22px 22px 6px}
+.addv .alist{flex:1;overflow:auto;padding-bottom:20px}
+.ar{display:flex;align-items:center;gap:10px;padding:11px 12px 11px 22px;font-size:15px}
+.ar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ar button{border:none;background:none;color:var(--mute);cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ar button:hover{background:var(--soft);color:var(--ink)}
+.ar button svg.i{width:16px;height:16px}
+.ar.new span{font-weight:700}
+.plus{grid-column:1;justify-self:start;width:42px;height:42px;border-radius:50%;border:none;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center}
+.plus svg.i{width:20px;height:20px;stroke-width:2.6}
+.empty .addbig{border:none;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px 12px 16px;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;cursor:pointer}
+.empty .addbig svg.i{width:20px;height:20px;stroke-width:2.6}
 
 .toast{position:absolute;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translate(-50%,-8px);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:40;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -170,6 +194,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-return" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5.5" width="3.5" height="13" rx="1"/><rect x="13.5" y="5.5" width="3.5" height="13" rx="1"/></symbol>
 </svg>
 
@@ -183,11 +208,13 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
     </div>
     <p>トークではタスクと話しながら進めます。上のストップウォッチは、どのタスクでも開始・一時停止でき、25分の目安を超えると知らせます。計った時間はトークに記録されます。</p>
     <p>矢印キー ← ↑ → でも操作できます。データはこのブラウザの中にだけ保存されます。スマホでは「ホーム画面に追加」するとアプリのように使えます。</p>
+    <p>25分たつと、短いメロディが鳴ります。</p>
     <button class="reset" id="sampleBtn">サンプルを入れる</button><button class="reset" id="reset">すべて消去</button>
   </aside>
 
   <main class="phone">
     <div class="top">
+      <button class="plus" id="openAdd" aria-label="タスクを追加"><svg class="i"><use href="#i-plus"/></svg></button>
       <nav class="seg">
         <button class="on" data-m="swipe" aria-label="スワイプ"><svg class="i"><use href="#i-cards"/></svg></button>
         <button data-m="talk" aria-label="トーク"><svg class="i"><use href="#i-chat"/></svg><em id="ct" hidden></em></button>
@@ -205,7 +232,6 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
         <button class="a-star" data-d="up" aria-label="スーパーライク"><svg class="i"><use href="#i-star"/></svg></button>
         <button class="a-yes" data-d="right" aria-label="やる"><svg class="i"><use href="#i-yes"/></svg></button>
       </div>
-      <form class="compose" id="addForm"><input id="addIn" placeholder="やることを1行で" autocomplete="off" enterkeyhint="done"><button type="submit" aria-label="追加"><svg class="i"><use href="#i-plus"/></svg></button></form>
     </section>
 
     <section class="mode" id="m-talk">
@@ -213,7 +239,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
     </section>
 
     <section class="thread" id="thread">
-      <div class="th-head"><button class="back" id="back" aria-label="戻る"><svg class="i"><use href="#i-back"/></svg></button><div class="av" id="thAv"></div><div class="t" id="thTitle"></div></div>
+      <div class="th-head"><button class="back" id="back" aria-label="戻る"><svg class="i"><use href="#i-back"/></svg></button><div class="av" id="thAv"></div><div class="t" id="thTitle"></div><button class="th-done" id="qDone"><svg class="i"><use href="#i-yes"/></svg>おわった</button></div>
       <div class="watch" id="watch">
         <div class="w1"><div><span class="tm num" id="wTime">00:00</span><span class="goal num">/ 25:00</span></div>
           <button class="wbtn" id="wBtn" aria-label="開始・一時停止"><svg class="i" id="wIcon"><use href="#i-play"/></svg></button></div>
@@ -223,8 +249,14 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stro
       <div class="th-foot">
         <button class="ib" id="qDrop" aria-label="スワイプに戻す"><svg class="i"><use href="#i-return"/></svg></button>
         <form class="compose" id="sendForm"><input id="sendIn" placeholder="メモ、次の一歩" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="送る"><svg class="i"><use href="#i-send"/></svg></button></form>
-        <button class="ib k" id="qDone" aria-label="おわった"><svg class="i"><use href="#i-yes"/></svg></button>
       </div>
+    </section>
+
+    <section class="addv" id="addv">
+      <div class="th-head"><button class="back" id="addBack" aria-label="閉じる"><svg class="i"><use href="#i-x"/></svg></button><div class="t">やることを追加</div></div>
+      <form class="compose" id="addForm"><input id="addIn" placeholder="やることを1行で" autocomplete="off" enterkeyhint="enter"><button type="submit" aria-label="追加"><svg class="i"><use href="#i-plus"/></svg></button></form>
+      <div class="lbl" id="addLbl"></div>
+      <div class="alist" id="alist"></div>
     </section>
 
     <div class="toast" id="toast"></div>
@@ -245,16 +277,38 @@ const sample=()=>[
   mk('確定申告の書類を集める',3),mk('ジムに行く',1),mk('実家に電話する'),mk('部屋の掃除',1)
 ];
 
-let S=null,busy=false,mode='swipe',openId=null;
+let S=null,busy=false,mode='swipe',openId=null,addOpen=false,justAdded=new Set();
 try{const r=localStorage.getItem(K);if(r)S=JSON.parse(r)}catch(e){}
 if(!S||!Array.isArray(S.tasks))S={tasks:[],run:null};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const by=s=>S.tasks.filter(t=>t.status===s);
 const find=i=>S.tasks.find(t=>t.id===i);
 
+/* ---------- 25分のメロディ ---------- */
+let AC=null;
+function unlockAudio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
+document.addEventListener('pointerdown',unlockAudio);document.addEventListener('keydown',unlockAudio);
+function chime(){
+  try{
+    unlockAudio();if(!AC)return;
+    // オルゴール風：ド ミ ソ ド' ソ ミ ド' — 2回
+    const N=[523.25,659.25,783.99,1046.5,783.99,659.25,1046.5],step=.28,t0=AC.currentTime+.05;
+    const out=AC.createGain();out.gain.value=.35;out.connect(AC.destination);
+    for(let rep=0;rep<2;rep++)N.forEach((f,i)=>{
+      const t=t0+rep*(N.length*step+.5)+i*step,last=i===N.length-1,len=last?1.6:.9;
+      [[f,'sine',1],[f*2,'triangle',.18]].forEach(([fr,ty,v])=>{
+        const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=fr;
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+        o.connect(g);g.connect(out);o.start(t);o.stop(t+len+.05);
+      });
+    });
+  }catch(e){}
+}
+
 /* ---------- 通知（25分） ---------- */
 function askNotify(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
 function notify(t){
+  chime();
   try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
   try{
     if(!('Notification' in window)||Notification.permission!=='granted'||!document.hidden)return;
@@ -269,7 +323,7 @@ const elapsed=t=>(t.spent||0)+(S.run&&S.run.id===t.id?Date.now()-S.run.start:0);
 function startWatch(t){
   if(S.run&&S.run.id!==t.id)stopWatch();
   if(S.run)return;
-  askNotify();
+  askNotify();unlockAudio();
   S.run={id:t.id,start:Date.now()};save();tick();
 }
 function stopWatch(){
@@ -312,11 +366,12 @@ function renderStack(){
   $('#actions').style.visibility=d.length?'visible':'hidden';
   if(!d.length){
     const none=!S.tasks.length;
-    st.innerHTML=`<div class="empty">${none?`<div class="hint">下の欄に、やることを1行で</div>`:`<div class="big">${icon('yes')}</div>
+    st.innerHTML=`<div class="empty">${none?`<button class="addbig" id="emptyAdd">${icon('plus')}やることを追加</button>`:`<div class="big">${icon('yes')}</div>
       <div class="row-b">${later?`<button id="again" aria-label="あとでをもう一度">${icon('later')}<b>${later}</b></button>`:''}
       <button id="toTalk" aria-label="トークへ">${icon('chat')}</button></div>`}</div>`;
     const a=$('#again');if(a)a.onclick=()=>{by('later').forEach(t=>t.status='deck');save();render()};
     const tk=$('#toTalk');if(tk)tk.onclick=()=>setMode('talk');
+    const ea=$('#emptyAdd');if(ea)ea.onclick=openAdd;
     return;
   }
   d.slice(0,2).reverse().forEach((t,i,arr)=>{
@@ -370,23 +425,40 @@ function decide(i,dir){
     save();startWatch(t);setMode('talk');openThread(t.id);
   }
 }
-function swipeTop(dir){if(busy||mode!=='swipe'||openId)return;const el=$('#stack .card.top');if(el)fly(el,dir)}
+function swipeTop(dir){if(busy||mode!=='swipe'||openId||addOpen)return;const el=$('#stack .card.top');if(el)fly(el,dir)}
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>swipeTop(b.dataset.d));
 
+/* ---------- add screen ---------- */
+function openAdd(){if(openId)closeThread();addOpen=true;justAdded=new Set();renderAdd();$('#addv').classList.add('on');setTimeout(()=>$('#addIn').focus(),320)}
+function closeAdd(){addOpen=false;$('#addIn').blur();$('#addv').classList.remove('on');setMode('swipe');render()}
+function renderAdd(){
+  const d=by('deck');
+  $('#addLbl').textContent=d.length?`スワイプ待ち ${d.length}`:'';
+  $('#alist').innerHTML=d.map(t=>`<div class="ar ${justAdded.has(t.id)?'new':''}"><span>${esc(t.title)}</span><button data-del="${t.id}" aria-label="削除">${icon('x')}</button></div>`).join('');
+}
+$('#alist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S.tasks=S.tasks.filter(t=>t.id!==b.dataset.del);save();renderAdd();render()});
+$('#openAdd').onclick=openAdd;$('#addBack').onclick=closeAdd;
 $('#addForm').onsubmit=e=>{
   e.preventDefault();const v=$('#addIn').value.trim();if(!v)return;
-  S.tasks.unshift(mk(v));$('#addIn').value='';save();render();
+  const t=mk(v);S.tasks.unshift(t);justAdded.add(t.id);$('#addIn').value='';save();renderAdd();render();$('#addIn').focus();
 };
 
 /* ---------- talk ---------- */
 function renderTalk(){
   const L=$('#talkList'),m=by('match').sort((a,b)=>b.at-a.at),d=by('done').sort((a,b)=>b.at-a.at);
   if(!m.length&&!d.length){L.innerHTML=`<div class="blank">${icon('chat')}</div>`;return}
+  const dk=t=>{const x=new Date(t.doneAt||t.at);return x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate()};
+  const dl=t=>{const x=new Date(t.doneAt||t.at),n=new Date(),y=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1);
+    if(x.toDateString()===n.toDateString())return '今日';if(x.toDateString()===y.toDateString())return '昨日';
+    return `${x.getMonth()+1}月${x.getDate()}日（${'日月火水木金土'[x.getDay()]}）`+(x.getFullYear()!==n.getFullYear()?` ${x.getFullYear()}`:'')};
   const row=(t,done)=>{const last=t.msgs[t.msgs.length-1]||{x:''},run=S.run&&S.run.id===t.id,sp=elapsed(t);
     return `<div class="tl ${done?'done':''}" data-id="${t.id}"><div class="av ${t.star?'star':''}">${esc([...t.title][0]||'?')}</div>
       <div class="b"><div class="t">${esc(t.title)}</div><div class="p">${esc(last.x)}</div></div>
       <div class="r">${run?`<span class="run num" data-live="${t.id}">${fmt(sp)}</span>`:sp>=1000?`<span class="num">${fmt(sp)}</span>`:`<span>${hm(t.at)}</span>`}${t.unread?'<span class="dot"></span>':''}</div></div>`};
-  L.innerHTML=m.map(t=>row(t,false)).join('')+(m.length&&d.length?'<div class="sec"></div>':'')+d.map(t=>row(t,true)).join('');
+  let h=m.map(t=>row(t,false)).join(''),prev='';
+  if(m.length&&d.length)h+='<div class="sec"></div>';
+  d.sort((a,b)=>(b.doneAt||b.at)-(a.doneAt||a.at)).forEach(t=>{const k=dk(t);if(k!==prev){h+=`<div class="dh">${dl(t)}　完了</div>`;prev=k}h+=row(t,true)});
+  L.innerHTML=h;
 }
 $('#talkList').addEventListener('click',e=>{const r=e.target.closest('.tl');if(r)openThread(r.dataset.id)});
 
@@ -409,7 +481,7 @@ $('#sendForm').onsubmit=e=>{
 $('#qDone').onclick=()=>{
   const t=find(openId);if(!t)return;
   if(S.run&&S.run.id===t.id)stopWatch();
-  t.at=Date.now();t.msgs.push({f:'me',x:'おわった'},{f:'sys',x:`完了 · 合計 ${fmt(t.spent||0)}`});t.status='done';save();
+  t.at=t.doneAt=Date.now();t.msgs.push({f:'me',x:'おわった'},{f:'sys',x:`完了 · 合計 ${fmt(t.spent||0)}`});t.status='done';save();
   drawMsgs(t);$('#thread').classList.add('isdone');tick();toast('おつかれさまでした');
 };
 $('#qDrop').onclick=()=>{
@@ -431,10 +503,11 @@ $('#reset').onclick=()=>{if(!confirm('すべてのタスクとトークを消去
 let tt;function toast(x){const el=$('#toast');el.textContent=x;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800)}
 
 document.addEventListener('keydown',e=>{
-  if(/INPUT/.test(document.activeElement.tagName))return;
+  if(/INPUT/.test(document.activeElement.tagName)){if(e.key==='Escape'&&addOpen)closeAdd();return}
   const k={ArrowRight:'right',ArrowLeft:'left',ArrowUp:'up'}[e.key];
   if(k){e.preventDefault();swipeTop(k)}
-  if(e.key==='Escape'&&openId)closeThread();
+  if(e.key==='Escape'&&addOpen)closeAdd();
+  else if(e.key==='Escape'&&openId)closeThread();
 });
 render();
 
