@@ -150,8 +150,8 @@ a:hover { text-decoration: underline; }
 .more-link { text-align: right; font-size: 14px; }
 .page-lead { color: var(--muted); }
 
-/* 閲覧数・前後ナビ */
-.view-counter { color: var(--muted); font-size: 14px; margin-top: 2em; }
+/* 前後ナビ */
+
 .post-nav {
   display: flex;
   justify-content: space-between;

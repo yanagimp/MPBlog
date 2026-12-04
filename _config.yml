@@ -22,9 +22,8 @@ feed:
     - diary
 
 # 閲覧数カウンター（GoatCounter）
-# https://www.goatcounter.com で登録したコード（例: "muppo"）を入れると、
-# 各記事に「👀 N 回読まれました」が出ます。空なら何も出ません。
-goatcounter: ""
+# https://www.goatcounter.com のコード。閲覧数は数えるだけで、ページには表示しない。
+goatcounter: "muppo"
 
 # ニュースレター（Buttondown）
 # https://buttondown.com のユーザー名を入れると、購読フォームが出ます。空なら何も出ません。
