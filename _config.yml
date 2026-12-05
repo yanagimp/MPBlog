@@ -27,4 +27,4 @@ goatcounter: "muppo"
 
 # ニュースレター（Buttondown）
 # https://buttondown.com のユーザー名を入れると、購読フォームが出ます。空なら何も出ません。
-buttondown: "backsuu"
+buttondown: ""
