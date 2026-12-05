@@ -71,7 +71,9 @@ def main():
     if not key:
         print("（APIキーが無いので、お試し表示だけ）\n\n" + body)
         return
-    payload = {"subject": subject, "body": body,
+    payload = {"subject": subject,
+               # Markdown として扱ってもらう
+               "body": "<!-- buttondown-editor-mode: plaintext -->" + body,
                "status": "about_to_send" if mode == "send" else "draft"}
     req = urllib.request.Request(
         os.environ.get("BUTTONDOWN_API_URL", "https://api.buttondown.com/v1/emails"),
