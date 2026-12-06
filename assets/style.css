@@ -186,3 +186,12 @@ a:hover { text-decoration: underline; }
 
 /* 週まとめ */
 .weekly-entry { margin-top: 2em; }
+
+/* 記事内の写真 */
+.post-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.6em 0;
+  border-radius: 8px;
+}
